@@ -1,0 +1,38 @@
+version: "3.8"
+
+networks:
+  apisix-net:
+    driver: bridge
+
+services:
+  # Database untuk menyimpan aturan APISIX
+  etcd:
+    image: bitnamilegacy/etcd:3.5.11
+    environment:
+      ALLOW_NONE_AUTHENTICATION: "yes"
+      ETCD_ENABLE_V2: "true"
+    ports:
+      - "2379:2379"
+    networks:
+      - apisix-net
+
+  # Sang Resepsionis Utama (APISIX)
+  apisix:
+    image: apache/apisix:3.16.0-debian
+    depends_on:
+      - etcd
+    ports:
+      - "9080:9080" # Port API Publik (HTTP)
+      - "9180:9180" # Port Admin API (Untuk ADC)
+    volumes:
+      - ./config.yaml:/usr/local/apisix/conf/config.yaml:ro
+    networks:
+      - apisix-net
+
+  # Mock Sistem Sederhana (Contoh pakai image sederhana untuk simulasi)
+  mock-httpbin:
+    image: kennethreitz/httpbin
+    ports:
+      - "7000:80"
+    networks:
+      - apisix-net

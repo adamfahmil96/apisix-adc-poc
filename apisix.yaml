@@ -1,0 +1,20 @@
+services:
+  - name: httpbin-service
+    upstream:
+      name: mock-httpbin-upstream
+      nodes:
+        - host: mock-httpbin
+          port: 80
+          weight: 1
+    routes:
+      - name: get-httpbin-route
+        uris:
+          - "/api/httpbin/*"
+          - "/api/httpbin"
+        methods:
+          - GET
+        plugins:
+          proxy-rewrite:
+            regex_uri:
+              - "^/api/httpbin/(.*)"
+              - "/$1"

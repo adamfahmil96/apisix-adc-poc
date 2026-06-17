@@ -1,0 +1,15 @@
+apisix:
+  node_listen: 9080             # Port utama untuk menerima trafik API klien
+deployment:
+  admin:
+    allow_admin:
+      - 0.0.0.0/0               # Mengizinkan akses admin dari mana saja (hanya disarankan untuk lokal/POC)
+    admin_key:
+      - name: "admin"
+        key: edd1c9f034335f136f87ad84b625c8f1  # Kunci rahasia untuk otentikasi Admin API
+        role: admin
+  etcd:
+    host:
+      - "http://etcd:2379"      # Mengarah ke nama service 'etcd' yang ada di docker-compose
+    prefix: "/apisix"
+    timeout: 30

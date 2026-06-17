@@ -1,0 +1,33 @@
+- resourceType: service
+  type: create
+  resourceId: e809a925f903711c0e5d248bd8392cc87c64c7fc
+  resourceName: httpbin-service
+  newValue:
+    name: httpbin-service
+    upstream:
+      name: mock-httpbin-upstream
+      type: roundrobin
+      nodes:
+        - host: mock-httpbin
+          port: 80
+          weight: 1
+          priority: 0
+      scheme: http
+      pass_host: pass
+    routes:
+      - name: get-httpbin-route
+        uris:
+          - /api/httpbin
+        methods:
+          - GET
+- resourceType: route
+  type: create
+  resourceId: e9eca9c8a34effb2a73354229676924c7c262096
+  resourceName: get-httpbin-route
+  newValue:
+    name: get-httpbin-route
+    uris:
+      - /api/httpbin
+    methods:
+      - GET
+  parentId: e809a925f903711c0e5d248bd8392cc87c64c7fc
